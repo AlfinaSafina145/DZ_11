@@ -60,6 +60,14 @@ namespace DZ_11
             Console.WriteLine($"b1 == b3: {b1 == b3}");
             Console.WriteLine($"b1 != b3: {b1 != b3}");
             Console.WriteLine(b3);
+
+            // Упр 13.2
+            Console.WriteLine("\n--- Обращаемся к транзакциям через индексатор ---");
+            BankAccount indexed = (BankAccount)acc1;
+            indexed[0].PrintTransaction();
+            indexed[2].PrintTransaction();
+            Console.WriteLine(indexed[99]); // проверка выхода за границы
+
         }
     }
 }

@@ -33,6 +33,21 @@ namespace DZ_11.Classes
 
         public string Holder { get; set; }
 
+        // Упр 13.2
+        public BankTransaction this[int index]
+        {
+            get
+            {
+                BankTransaction[] transactions = transactionHistory.ToArray();
+                if (index < 0 || index >= transactions.Length)
+                {
+                    Console.WriteLine($"Ошибка: транзакции с номером {index} не существует.");
+                    return null;
+                }
+                return transactions[index];
+            }
+        }
+
         private Queue<BankTransaction> transactionHistory;
 
         internal BankAccount()

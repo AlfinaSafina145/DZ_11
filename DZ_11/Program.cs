@@ -26,6 +26,21 @@ namespace DZ_13_1
             house1.Height = -5;
             Console.WriteLine($"Высота осталась прежней: {house1.Height}");
             house1.ApartmentsTotal = -10;
+
+            // ДЗ 13.2
+            Console.WriteLine("\n--- Класс Buildings и индексатор ---");
+            Buildings block = new Buildings();
+            block.Add(house1);
+            block.Add(house2);
+
+            Building found = block[2];
+            if (found != null)
+                found.PrintInfo();
+
+            Building missing = block[99]; // проверка: такого здания нет
+            if (missing == null)
+                Console.WriteLine("Здания с номером 99 нет — индексатор вернул null.");
+
         }
     }
 }

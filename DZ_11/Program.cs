@@ -14,18 +14,29 @@ namespace DZ_13_1
             Building house2 = new Building(15.5, 5, 40, 1);
             house2.PrintInfo();
 
-            // Тестовый пример: запись и чтение через свойства
             Console.WriteLine("\n--- Меняем данные здания через свойства ---");
             house1.Floors = 12;
             Console.WriteLine($"Новая этажность дома 1: {house1.Floors}");
             house1.Entrances = 3;
             house1.PrintInfo();
 
-            // Тестовый пример: проверка в set
             Console.WriteLine("\n--- Пробуем записать неверные значения ---");
             house1.Height = -5;
             Console.WriteLine($"Высота осталась прежней: {house1.Height}");
             house1.ApartmentsTotal = -10;
+
+            // ДЗ 14.1
+            Console.WriteLine("\n--- Информация о разработчике класса Building ---");
+
+            object[] attrs = typeof(Building).GetCustomAttributes(typeof(DeveloperInfoAttribute), false);
+
+            foreach (DeveloperInfoAttribute attr in attrs)
+            {
+                Console.WriteLine($"Разработчик: {attr.Developer}");
+                Console.WriteLine($"Организация: {attr.Organization}");
+            }
+
+
         }
     }
 }

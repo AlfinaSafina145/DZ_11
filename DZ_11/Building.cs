@@ -4,6 +4,7 @@ using System.Text;
 
 namespace DZ_13_1
 {
+    [DeveloperInfo("Сафина Альфина", "учебное задание")]
     public class Building
     {
         private static int lastBuildingNumber = 0;

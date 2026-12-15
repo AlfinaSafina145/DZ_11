@@ -1,7 +1,6 @@
-﻿using System;
-using DZ_11.Classes;
-using DZ_11.Interfaces;
-using DZ_11.Model;
+﻿using DZ_11.Classes;
+using System;
+using System.Security.Principal;
 
 namespace DZ_11
 {
@@ -9,58 +8,45 @@ namespace DZ_11
     {
         static void Main(string[] args)
         {
-            AccountFactory factory = new AccountFactory();
+                  Console.WriteLine("\n--- Упражнение 12.2: рациональные числа ---");
 
-            string number1 = factory.CreateAccount(1000m, AccountType.Savings);
-            string number2 = factory.CreateAccount(500m);
+            Rational r1 = new Rational(1, 2);
+            Rational r2 = new Rational(2, 4); // сократится в 1/2
 
-            IAccount acc1 = factory.GetAccount(number1);
-            IAccount acc2 = factory.GetAccount(number2);
+            Console.WriteLine($"r1 = {r1}, r2 = {r2}");
+            Console.WriteLine($"r1 == r2: {r1 == r2}");          // True
+            Console.WriteLine($"r1.Equals(r2): {r1.Equals(r2)}"); // True
+            Console.WriteLine($"r1 > r2: {r1 > r2}");             // False
 
-            acc1.Holder = "Иванов Иван";
-            acc2.Holder = "Петрова Анна";
+            Rational r3 = new Rational(3, 4);
+            Console.WriteLine($"\n{r1} + {r3} = {r1 + r3}"); // 5/4
+            Console.WriteLine($"{r1} - {r3} = {r1 - r3}");   // -1/4
+            Console.WriteLine($"{r1} * {r3} = {r1 * r3}");   // 3/8
+            Console.WriteLine($"{r1} / {r3} = {r1 / r3}");   // 2/3
+            Console.WriteLine($"{r1} % {r3} = {r1 % r3}");   // остаток
 
-            acc1.PrintInfo();
-            acc2.PrintInfo();
+            Console.WriteLine($"\n{r1}++ = {r1++}");         // было 1/2, вернуло 1/2
+            Console.WriteLine($"теперь r1 = {r1}");          // стало 3/2
+            Console.WriteLine($"--({r1}) = {--r1}");         // снова 1/2
 
-            Console.WriteLine("\n--- Совершаем операции ---");
-            acc1.Deposit(500m);
-            acc1.Withdraw(200m);
-            acc1.Transfer(acc2, 300m);
+            Console.WriteLine($"\nдробь -> float: {(float)r3}"); // 0.75
+            Rational r4 = 5;                                      // int -> дробь
+            Console.WriteLine($"int -> дробь: {r4}");             // 5/1
+            int whole = (int)new Rational(7, 2);                  // дробь -> int
+            Console.WriteLine($"дробь 7/2 -> int: {whole}");
 
-            acc1.PrintInfo();
-            acc2.PrintInfo();
 
-            acc1.PrintHistory();
+            // Упр 14.2
+            Console.WriteLine("\n--- Информация о разработчике класса Rational ---");
 
-            Console.WriteLine("\n--- Меняем держателя счета ---");
-            acc1.Holder = "Иванов Иван Петрович";
-            Console.WriteLine($"Новый держатель счета {acc1.AccountNumber}: {acc1.Holder}");
-            acc1.PrintInfo();
+            object[] attrs = typeof(Rational).GetCustomAttributes(typeof(DeveloperInfoAttribute), false);
 
-            Console.WriteLine("\n--- Закрываем счет ---");
-            factory.CloseAccount(number1);
-
-            IAccount closed = factory.GetAccount(number1);
-            if (closed == null)
+            foreach (DeveloperInfoAttribute attr in attrs)
             {
-                Console.WriteLine("Счет закрыт, объекта больше нет в хранилище.");
+                Console.WriteLine($"Разработчик: {attr.Developer}");
+                Console.WriteLine($"Дата разработки: {attr.Date}");
             }
 
-            Console.WriteLine("\n--- Проверка ==, !=, Equals, ToString ---");
-
-            BankAccount b1 = (BankAccount)factory.GetAccount(number2);
-            BankAccount b2 = b1;
-            Console.WriteLine(b1);
-            Console.WriteLine($"b1 == b2: {b1 == b2}");
-            Console.WriteLine($"b1.Equals(b2): {b1.Equals(b2)}");
-
-            string number3 = factory.CreateAccount(777m, AccountType.Savings);
-            BankAccount b3 = (BankAccount)factory.GetAccount(number3);
-            Console.WriteLine($"b1 == b3: {b1 == b3}");
-            Console.WriteLine($"b1 != b3: {b1 != b3}");
-            Console.WriteLine(b3);
         }
     }
 }
-

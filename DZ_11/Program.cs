@@ -1,66 +1,33 @@
 ﻿using System;
-using DZ_11.Classes;
-using DZ_11.Interfaces;
-using DZ_11.Model;
 
-namespace DZ_11
+namespace DZ_13_1
 {
-    internal class Program
+    class Program
     {
         static void Main(string[] args)
         {
-            AccountFactory factory = new AccountFactory();
+            Console.WriteLine("Создаем первое здание:");
+            Building house1 = new Building(height: 30.0, floors: 10, apartmentsTotal: 120, entrances: 2);
+            house1.PrintInfo();
 
-            string number1 = factory.CreateAccount(1000m, AccountType.Savings);
-            string number2 = factory.CreateAccount(500m);
+            Console.WriteLine("\nСоздаем второе здание:");
+            Building house2 = new Building(15.5, 5, 40, 1);
+            house2.PrintInfo();
 
-            IAccount acc1 = factory.GetAccount(number1);
-            IAccount acc2 = factory.GetAccount(number2);
+            // Тестовый пример: запись и чтение через свойства
+            Console.WriteLine("\n--- Меняем данные здания через свойства ---");
+            house1.Floors = 12;
+            Console.WriteLine($"Новая этажность дома 1: {house1.Floors}");
+            house1.Entrances = 3;
+            house1.PrintInfo();
 
-            acc1.Holder = "Иванов Иван";
-            acc2.Holder = "Петрова Анна";
-
-            acc1.PrintInfo();
-            acc2.PrintInfo();
-
-            Console.WriteLine("\n--- Совершаем операции ---");
-            acc1.Deposit(500m);
-            acc1.Withdraw(200m);
-            acc1.Transfer(acc2, 300m);
-
-            acc1.PrintInfo();
-            acc2.PrintInfo();
-
-            acc1.PrintHistory();
-
-            Console.WriteLine("\n--- Меняем держателя счета ---");
-            acc1.Holder = "Иванов Иван Петрович";
-            Console.WriteLine($"Новый держатель счета {acc1.AccountNumber}: {acc1.Holder}");
-            acc1.PrintInfo();
-
-            Console.WriteLine("\n--- Закрываем счет ---");
-            factory.CloseAccount(number1);
-
-            IAccount closed = factory.GetAccount(number1);
-            if (closed == null)
-            {
-                Console.WriteLine("Счет закрыт, объекта больше нет в хранилище.");
-            }
-
-            Console.WriteLine("\n--- Проверка ==, !=, Equals, ToString ---");
-
-            BankAccount b1 = (BankAccount)factory.GetAccount(number2);
-            BankAccount b2 = b1;
-            Console.WriteLine(b1);
-            Console.WriteLine($"b1 == b2: {b1 == b2}");
-            Console.WriteLine($"b1.Equals(b2): {b1.Equals(b2)}");
-
-            string number3 = factory.CreateAccount(777m, AccountType.Savings);
-            BankAccount b3 = (BankAccount)factory.GetAccount(number3);
-            Console.WriteLine($"b1 == b3: {b1 == b3}");
-            Console.WriteLine($"b1 != b3: {b1 != b3}");
-            Console.WriteLine(b3);
+            // Тестовый пример: проверка в set
+            Console.WriteLine("\n--- Пробуем записать неверные значения ---");
+            house1.Height = -5;
+            Console.WriteLine($"Высота осталась прежней: {house1.Height}");
+            house1.ApartmentsTotal = -10;
         }
     }
 }
+
 

@@ -1,7 +1,9 @@
-﻿using DZ_11.Interfaces;
+﻿#define DEBUG_ACCOUNT
+using DZ_11.Interfaces;
 using DZ_11.Model;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Security.Principal;
 
@@ -154,6 +156,18 @@ namespace DZ_11.Classes
                 trans.PrintTransaction();
             }
         }
+
+        // Упражнение 14.1: условный метод вывода деталей счёта
+        [Conditional("DEBUG_ACCOUNT")]
+        public void DumpToScreen()
+        {
+            Console.WriteLine("=== Детали банковского счёта ===");
+            Console.WriteLine($"Номер счёта: {AccountNumber}");
+            Console.WriteLine($"Владелец: {Holder}");
+            Console.WriteLine($"Баланс: {Balance}");
+            Console.WriteLine($"Транзакций в истории: {transactionHistory.Count}");
+        }
+
 
         public void Dispose()
         {

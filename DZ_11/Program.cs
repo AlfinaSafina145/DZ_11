@@ -33,10 +33,20 @@ namespace DZ_11
 
             acc1.PrintHistory();
 
+
+            // Упражнение 14.1: тестируем DumpToScreen
+            Console.WriteLine("\n--- Тестируем DumpToScreen ---");
+            ((BankAccount)acc1).DumpToScreen();
+            
+
+            acc1.PrintInfo();
+
             Console.WriteLine("\n--- Меняем держателя счета ---");
             acc1.Holder = "Иванов Иван Петрович";
             Console.WriteLine($"Новый держатель счета {acc1.AccountNumber}: {acc1.Holder}");
             acc1.PrintInfo();
+
+
 
             Console.WriteLine("\n--- Закрываем счет ---");
             factory.CloseAccount(number1);
